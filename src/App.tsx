@@ -10,8 +10,9 @@ import MockDataGenerator from './components/MockDataGenerator';
 import DiffChecker from './components/DiffChecker';
 import MarkdownPreviewer from './components/MarkdownPreviewer';
 import StringUtilities from './components/StringUtilities';
+import GitHelper from './components/GitHelper';
 
-type Tool = 'json' | 'regex' | 'color' | 'base64' | 'url' | 'hash' | 'mock' | 'diff' | 'markdown' | 'string' | null;
+type Tool = 'json' | 'regex' | 'color' | 'base64' | 'url' | 'hash' | 'mock' | 'diff' | 'markdown' | 'string' | 'git' | null;
 
 interface NavItem {
   id: Tool;
@@ -34,6 +35,7 @@ function App() {
     { id: 'diff', name: 'Diff Checker', icon: '⚖️', description: 'Compare text blocks' },
     { id: 'markdown', name: 'Markdown Preview', icon: '📑', description: 'Preview markdown' },
     { id: 'string', name: 'String Utilities', icon: '🔤', description: 'Transform strings' },
+    { id: 'git', name: 'Git Helper', icon: '🐙', description: 'Git tools & helpers' },
   ];
 
   const renderTool = () => {
@@ -58,6 +60,8 @@ function App() {
         return <MarkdownPreviewer />;
       case 'string':
         return <StringUtilities />;
+      case 'git':
+        return <GitHelper />;
       default:
         return (
           <div className="welcome-container fade-in">
