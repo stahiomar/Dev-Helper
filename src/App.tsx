@@ -8,8 +8,10 @@ import UrlEncoder from './components/UrlEncoder';
 import HashGenerator from './components/HashGenerator';
 import MockDataGenerator from './components/MockDataGenerator';
 import DiffChecker from './components/DiffChecker';
+import MarkdownPreviewer from './components/MarkdownPreviewer';
+import StringUtilities from './components/StringUtilities';
 
-type Tool = 'json' | 'regex' | 'color' | 'base64' | 'url' | 'hash' | 'mock' | 'diff' | null;
+type Tool = 'json' | 'regex' | 'color' | 'base64' | 'url' | 'hash' | 'mock' | 'diff' | 'markdown' | 'string' | null;
 
 interface NavItem {
   id: Tool;
@@ -30,6 +32,8 @@ function App() {
     { id: 'hash', name: 'Hash Generator', icon: '#', description: 'Generate hashes' },
     { id: 'mock', name: 'Mock Data', icon: '🎲', description: 'Generate mock data' },
     { id: 'diff', name: 'Diff Checker', icon: '⚖️', description: 'Compare text blocks' },
+    { id: 'markdown', name: 'Markdown Preview', icon: '📑', description: 'Preview markdown' },
+    { id: 'string', name: 'String Utilities', icon: '🔤', description: 'Transform strings' },
   ];
 
   const renderTool = () => {
@@ -50,6 +54,10 @@ function App() {
         return <MockDataGenerator />;
       case 'diff':
         return <DiffChecker />;
+      case 'markdown':
+        return <MarkdownPreviewer />;
+      case 'string':
+        return <StringUtilities />;
       default:
         return (
           <div className="welcome-container fade-in">
