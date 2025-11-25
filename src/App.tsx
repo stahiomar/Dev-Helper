@@ -6,8 +6,10 @@ import ColorPalette from './components/ColorPalette';
 import Base64Tool from './components/Base64Tool';
 import UrlEncoder from './components/UrlEncoder';
 import HashGenerator from './components/HashGenerator';
+import MockDataGenerator from './components/MockDataGenerator';
+import DiffChecker from './components/DiffChecker';
 
-type Tool = 'json' | 'regex' | 'color' | 'base64' | 'url' | 'hash' | null;
+type Tool = 'json' | 'regex' | 'color' | 'base64' | 'url' | 'hash' | 'mock' | 'diff' | null;
 
 interface NavItem {
   id: Tool;
@@ -26,6 +28,8 @@ function App() {
     { id: 'base64', name: 'Base64', icon: '⚡', description: 'Encode/decode Base64' },
     { id: 'url', name: 'URL Encoder', icon: '🔗', description: 'Encode/decode URLs' },
     { id: 'hash', name: 'Hash Generator', icon: '#', description: 'Generate hashes' },
+    { id: 'mock', name: 'Mock Data', icon: '🎲', description: 'Generate mock data' },
+    { id: 'diff', name: 'Diff Checker', icon: '⚖️', description: 'Compare text blocks' },
   ];
 
   const renderTool = () => {
@@ -42,6 +46,10 @@ function App() {
         return <UrlEncoder />;
       case 'hash':
         return <HashGenerator />;
+      case 'mock':
+        return <MockDataGenerator />;
+      case 'diff':
+        return <DiffChecker />;
       default:
         return (
           <div className="welcome-container fade-in">
