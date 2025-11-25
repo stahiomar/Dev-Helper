@@ -10,7 +10,7 @@ import MockDataGenerator from './components/MockDataGenerator';
 import DiffChecker from './components/DiffChecker';
 import MarkdownPreviewer from './components/MarkdownPreviewer';
 import StringUtilities from './components/StringUtilities';
-import GitHelper from './components/GitHelper';
+import GitignoreGenerator from './components/GitignoreGenerator';
 
 type Tool = 'json' | 'regex' | 'color' | 'base64' | 'url' | 'hash' | 'mock' | 'diff' | 'markdown' | 'string' | 'git' | null;
 
@@ -35,7 +35,7 @@ function App() {
     { id: 'diff', name: 'Diff Checker', icon: '⚖️', description: 'Compare text blocks' },
     { id: 'markdown', name: 'Markdown Preview', icon: '📑', description: 'Preview markdown' },
     { id: 'string', name: 'String Utilities', icon: '🔤', description: 'Transform strings' },
-    { id: 'git', name: 'Git Helper', icon: '🐙', description: 'Git tools & helpers' },
+    { id: 'git', name: '.gitignore Generator', icon: '📄', description: 'Generate .gitignore files' },
   ];
 
   const renderTool = () => {
@@ -61,7 +61,7 @@ function App() {
       case 'string':
         return <StringUtilities />;
       case 'git':
-        return <GitHelper />;
+        return <GitignoreGenerator />;
       default:
         return (
           <div className="welcome-container fade-in">
